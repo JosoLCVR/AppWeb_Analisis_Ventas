@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Usuario</title>
+    <link rel="stylesheet" href="diseño.css"> <style>
+        .panel-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            color: #333;
+            text-align: center;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+        }
+        .user-card {
+            background: #F2F2F2;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .btn-cerrar {
+            background: #ff4b2b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor__todo">
+        <div class="panel-container">
+            <h1 id="bienvenida">Bienvenido</h1>
+            <div class="user-card">
+                <p><strong>Nombre:</strong> <span id="user-nombre">...</span></p>
+                <p><strong>Correo:</strong> <span id="user-email">...</span></p>
+                <p><strong>Rol:</strong> <span id="user-rol">...</span></p>
+            </div>
+
+            <div id="seccion-cajero">
+                <h3>🛒 Terminal de Cajero</h3>
+                <button id="btn-inventario" class="select-estilizado" style="margin-top: 10px;">Gestionar Inventario</button>
+            </div>
+
+
+
+            <button class="btn-cerrar" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
+    </div>
+
+   <script>
+        // Lógica de Redirección de botones
+        document.getElementById('btn-inventario').addEventListener('click', () => {
+            window.location.href = "vista_inventario.html";
+        });
+
+        // Al cargar la página, recuperamos los datos
+        window.onload = () => {
+            const nombre = localStorage.getItem('nombreUsuario');
+            const rol = localStorage.getItem('rolUsuario');
+            
+
+            // Seguridad: Si no hay datos, al login
+            if (!nombre) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Llenar datos en pantalla
+            document.getElementById('user-nombre').innerText = nombre;
+            document.getElementById('user-rol').innerText = rol;
+            document.getElementById('bienvenida').innerText = `¡Hola, ${nombre}!`;
+
+            // Mostrar sección según el rol
+            if (rol === 'Jefe') {
+                document.getElementById('seccion-jefe').style.display = 'block';
+            } else if (rol === 'Cajero') {
+                document.getElementById('seccion-cajero').style.display = 'block';
+            }
+        };
+
+        function cerrarSesion() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

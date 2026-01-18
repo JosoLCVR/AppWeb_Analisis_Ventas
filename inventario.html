@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Inventario</title>
+    <link rel="stylesheet" href="diseño.css">
+    <style>
+        .form-inventario { background: white; padding: 25px; border-radius: 15px; margin-bottom: 20px; }
+        .form-inventario input { margin-bottom: 10px; }
+        .grid-inventario { background: white; padding: 20px; border-radius: 15px; }
+    </style>
+</head>
+<body>
+    <div class="contenedor__todo">
+        <div class="form-inventario">
+            <h2>📦 Agregar Nuevo Producto</h2>
+            <form id="form-add-producto">
+                <input type="text" id="inv_nombre" placeholder="Nombre del Producto" required>
+                <input type="number" step="0.01" id="inv_precio" placeholder="Precio ($)" required>
+                <input type="number" id="inv_stock" placeholder="Cantidad en Stock" required>
+                <input type="text" id="inv_categoria" placeholder="Categoría (ej: Bebidas)">
+                <button type="submit" class="select-estilizado">Guardar en Inventario</button>
+            </form>
+            <button onclick="window.location.href='panel_gestion_inventario.html'" style="background:none; border:none; color:#46A2FD; cursor:pointer; margin-top:10px;">← Volver al Inventario</button>
+        </div>
+    </div>
+
+    <script>
+        // Seguridad: Solo Jefe
+        if (localStorage.getItem('rolUsuario') !== 'Jefe') { window.location.href = "index.html"; }
+
+        const form = document.getElementById('form-add-producto');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const producto = {
+                nombre: document.getElementById('inv_nombre').value,
+                precio: document.getElementById('inv_precio').value,
+                stock: document.getElementById('inv_stock').value,
+                categoria: document.getElementById('inv_categoria').value
+            };
+
+            try {
+                const respuesta = await fetch('http://localhost:3000/api/inventario/agregar', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(producto)
+                });
+
+                if (respuesta.ok) {
+                    alert("Producto guardado con éxito");
+                    form.reset();
+                } else {
+                    alert("Hubo un error al guardar");
+                }
+            } catch (error) {
+                alert("No se pudo conectar con el servidor");
+            }
+        });
+    </script>
+</body>
+</html>

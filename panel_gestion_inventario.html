@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Inventario</title>
+    <link rel="stylesheet" href="diseño.css">
+    <style>
+        .tabla-ventas {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            color: #333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .tabla-ventas th, .tabla-ventas td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .tabla-ventas th { background-color: #46A2FD; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor__todo">
+        <div class="grid-inventario" style="background: white; padding: 30px; border-radius: 15px;">
+            <h2>📦 Inventario de Productos</h2>
+            <table class="tabla-ventas">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Categoría</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-productos"> </tbody>
+            </table>
+
+            <button onclick="window.location.href='inventario.html'" class="select-estilizado" style="margin-top: 20px;">
+                + Agregar Nuevo Producto
+            </button>
+
+            <button onclick="window.location.href='panel_jefe.html'" class="select-estilizado" style="background: #ffffff;">
+                Volver al Panel
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Verificación de seguridad
+        if (localStorage.getItem('rolUsuario') !== 'Jefe') {
+            window.location.href = "index.html";
+        }
+
+        // Función para pedir los PRODUCTOS al servidor
+        async function cargarInventario() {
+            try {
+                // Usamos la ruta de inventario de tu server.js
+                const res = await fetch('http://localhost:3000/api/inventario');
+                const productos = await res.json();
+                
+                const tabla = document.getElementById('lista-productos');
+                tabla.innerHTML = ""; // Limpiar antes de llenar
+
+                productos.forEach(p => {
+                    tabla.innerHTML += `
+                        <tr>
+                            <td>${p.id}</td>
+                            <td>${p.nombre_producto}</td>
+                            <td>$${p.precio}</td>
+                            <td>${p.stock} pz</td>
+                            <td>${p.categoria || 'Sin categoría'}</td>
+                        </tr>
+                    `;
+                });
+            } catch (error) {
+                console.error("Error cargando inventario:", error);
+            }
+        }
+
+        window.onload = cargarInventario;
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Acceso - Cajero y Jefe</title>
+    <link rel="stylesheet" href="diseño.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main>
+        <div class="contenedor__todo">
+            <div class="caja__trasera">
+                <div class="caja__trasera-login">
+                    <h3>¿Ya tienes una cuenta?</h3>
+                    <p>Inicia sesión para entrar en la página</p>
+                    <button id="btn__iniciar-sesion">Iniciar Sesión</button>
+                </div>
+                <div class="caja__trasera-register">
+                    <h3>¿Aún no tienes una cuenta?</h3>
+                    <p>Regístrate para que puedas iniciar sesión</p>
+                    <button id="btn__registrarse">Regístrarse</button>
+                </div>
+            </div>
+
+            <div class="contenedor__login-register">
+                
+                <form id="formulario-login" class="formulario__login">
+                    <h2>Iniciar Sesión</h2>
+                    <input type="email" id="login_email" placeholder="Correo Electrónico" required>
+                    <input type="password" id="login_password" placeholder="Contraseña" required>
+                    <button type="submit">Entrar</button>
+                </form>
+
+                <form id="formulario-register" class="formulario__register">
+                    <h2>Regístrarse</h2>
+                    
+                    <input type="text" id="reg_nombre" placeholder="Nombre completo" required>
+                    
+                    <input type="email" id="reg_email" placeholder="Correo Electrónico" required>
+                    
+                    <div class="grupo-rol">
+                        <label for="reg_rol">Rol de Usuario</label>
+                        <select id="reg_rol" class="select-estilizado">
+                            <option value="Cajero">Cajero</option>
+                            <option value="Jefe">Jefe</option>
+                        </select>
+                    </div>
+
+                    <input type="password" id="reg_password" placeholder="Contraseña" required>
+                    
+                    <button type="submit">Regístrarse</button>
+                </form>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
